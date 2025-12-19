@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modnik Shop - Ексклюзивний Одяг</title>
+  <style>
+    :root {
+      --primary: #06B6D4;
+      --secondary: #0891B2;
+      --accent: #A855F7;
+      --background: #0F172A;
+      --surface: #1E293B;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    html { scroll-behavior: smooth; }
+
+    body { 
+      font-family: system-ui, -apple-system, sans-serif; 
+      color: var(--text); 
+      background: var(--background); 
+      line-height: 1.6; 
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* --- Header / Navigation --- */
+    header {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 15px 0;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: var(--primary); }
+
+    /* --- Hero Section --- */
+    .hero { 
+      background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.7)), 
+                  url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+      color: white; 
+      padding: 140px 20px 100px; 
+      text-align: center; 
+    }
+    .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; line-height: 1.2; }
+    .hero p { font-size: 1.25rem; margin-bottom: 2.5rem; opacity: 0.9; max-width: 700px; margin-left: auto; margin-right: auto; }
+    .hero .cta { 
+      display: inline-block; 
+      background: var(--accent); 
+      color: white; 
+      padding: 16px 48px; 
+      border-radius: 50px; 
+      text-decoration: none; 
+      font-weight: 600; 
+      transition: all 0.3s ease; 
+      box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+    }
+    .hero .cta:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(168, 85, 247, 0.6); }
+
+    /* --- About Section --- */
+    .about { padding: 80px 20px; }
+    .about h2 { font-size: 2.5rem; margin-bottom: 2rem; color: var(--primary); }
+    .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .about-text p { margin-bottom: 1rem; color: var(--text-muted); }
+    .about-image { width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    
+    .highlights { margin-top: 1.5rem; }
+    .highlights li { padding: 8px 0; display: flex; align-items: center; gap: 12px; list-style: none; font-weight: 500; }
+
+    /* --- Services Section --- */
+    .services { background: var(--surface); padding: 80px 20px; }
+    .services h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; color: var(--primary); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+    
+    .service-card { 
+      background: var(--background); 
+      padding: 30px; 
+      border-radius: 16px; 
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: transform 0.3s ease;
+    }
+    .service-card:hover { transform: translateY(-5px); }
+    .service-card h3 { color: var(--primary); margin-bottom: 1rem; font-size: 1.25rem; }
+    .service-card p { color: var(--text-muted); }
+
+    /* --- Testimonials --- */
+    .testimonials { padding: 80px 20px; }
+    .testimonials h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; color: var(--primary); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+    
+    .testimonial-card { 
+      background: var(--surface); 
+      padding: 30px; 
+      border-radius: 16px; 
+      border-left: 4px solid var(--accent); 
+    }
+    .testimonial-card .quote { font-style: italic; margin-bottom: 20px; color: var(--text-muted); }
+    .testimonial-card .author { display: flex; align-items: center; gap: 15px; }
+    .testimonial-card .avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); }
+    .testimonial-card .name { font-weight: 600; color: var(--text); }
+    .testimonial-card .role { font-size: 0.875rem; color: var(--primary); }
+
+    /* --- Contact --- */
+    .contact { padding: 80px 20px; background: var(--surface); }
+    .contact h2 { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; color: var(--primary); }
+    .contact-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; text-align: center; }
+    .contact-item { padding: 20px; background: var(--background); border-radius: 12px; }
+    .contact-item h3 { color: var(--primary); margin-bottom: 0.5rem; }
+    .contact-item p { color: var(--text-muted); }
+
+    /* --- Footer --- */
+    footer { background: #0b1120; color: var(--text-muted); padding: 40px 20px; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); }
+
+    /* --- Responsive --- */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.2rem; }
+      .about-content { grid-template-columns: 1fr; }
+      nav { display: none; /* Simple hide for mobile, normally requires JS for hamburger menu */ }
+      .nav-wrapper { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">Modnik.shop</a>
+      <nav>
+        <ul>
+          <li><a href="#about">Про нас</a></li>
+          <li><a href="#services">Послуги</a></li>
+          <li><a href="#testimonials">Відгуки</a></li>
+          <li><a href="#contact">Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Відкрийте Свій Стиль: Якісний Одяг з Доставкою</h1>
+      <p>Modnik.shop – Ексклюзивний вибір якісного одягу та аксесуарів, доступний через Telegram. Стиль, який ви заслуговуєте.</p>
+
+      <a href="https://t.me/modnikshop3" class="cta">Перейти до Telegram</a>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <h2>Про Modnik Shop</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p>Modnik.shop — ваш надійний партнер у світі моди. Ми пропонуємо ексклюзивний вибір якісного одягу та аксесуарів, ретельно підібраних для наших клієнтів в Україні. Наша місія — зробити покупки максимально зручними та приємними, поєднуючи стиль з інноваційним підходом через Telegram.</p>
+          
+            <ul class="highlights">
+              <li><span style="color: var(--primary)">✓</span> Широкий вибір реплік 1/1</li>
+              <li><span style="color: var(--primary)">✓</span> Зручні покупки через Telegram</li>
+              <li><span style="color: var(--primary)">✓</span> Швидкий час відповіді</li>
+              <li><span style="color: var(--primary)">✓</span> Швидка доставка по Україні</li>
+            </ul>
+          
+        </div>
+        <img src="https://keqcokxrzhpdiypekgjl.supabase.co/storage/v1/object/public/website-images/51c647a2-f4d5-4ce4-a135-3ec60ff51948/0f938d2d-a380-450f-a18e-f4cb295ca9a2/about-1766146189705.png" alt="About Modnik Shop" class="about-image" />
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="container">
+      <h2>Наші Послуги</h2>
+      <div class="services-grid">
+          <div class="service-card">
+            <h3>Продаж Одягу</h3>
+            <p>Широкий асортимент стильного та якісного одягу, від повсякденного до ексклюзивного.</p>
+          </div>
+          <div class="service-card">
+            <h3>Репліки 1/1</h3>
+            <p>Пропонуємо точні та високоякісні репліки відомих брендів, що не відрізняються від оригіналу.</p>
+          </div>
+          <div class="service-card">
+            <h3>Аксесуари</h3>
+            <p>Доповніть свій образ унікальними аксесуарами, що підкреслять ваш індивідуальний стиль.</p>
+          </div>
+          <div class="service-card">
+            <h3>Консультації</h3>
+            <p>Наші менеджери завжди готові допомогти вам з вибором та відповісти на запитання в Telegram.</p>
+          </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <h2>Що Кажуть Наші Клієнти</h2>
+      <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <p class="quote">"Дуже задоволена якістю одягу та швидкою доставкою. Завжди знаходжу щось для себе в Modnik.shop. Однозначно рекомендую!"</p>
+            <div class="author">
+              <img src="https://keqcokxrzhpdiypekgjl.supabase.co/storage/v1/object/public/website-images/51c647a2-f4d5-4ce4-a135-3ec60ff51948/0f938d2d-a380-450f-a18e-f4cb295ca9a2/avatar-0-1766146189705.png" alt="Олена П." class="avatar" />
+              <div>
+                <p class="name">Олена П.</p>
+                <p class="role">Постійний клієнт</p>
+              </div>
+            </div>
+          </div>
+        
+          <div class="testimonial-card">
+            <p class="quote">"Репліки 1/1 просто вражаючі! Відмінна якість та відповідність оригіналу. Зручно замовляти через Telegram."</p>
+            <div class="author">
+              <img src="https://keqcokxrzhpdiypekgjl.supabase.co/storage/v1/object/public/website-images/51c647a2-f4d5-4ce4-a135-3ec60ff51948/0f938d2d-a380-450f-a18e-f4cb295ca9a2/avatar-1-1766146189705.png" alt="Дмитро С." class="avatar" />
+              <div>
+                <p class="name">Дмитро С.</p>
+                <p class="role">Любитель моди</p>
+              </div>
+            </div>
+          </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2>Зв'яжіться з Нами</h2>
+      <div class="contact-info">
+        <div class="contact-item">
+          <h3>Локація</h3>
+          <p>Україна</p>
+        </div>
+        <div class="contact-item">
+          <h3>Telegram</h3>
+          <p>@Manager_Modnik3</p>
+        </div>
+        <div class="contact-item">
+          <h3>Email</h3>
+          <p>info@modnik.shop</p>
+        </div>
+        <div class="contact-item">
+          <h3>Графік</h3>
+          <p>Онлайн 24/7</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Modnik Shop. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
